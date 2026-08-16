@@ -1,0 +1,32 @@
+apiVersion: networking.k8s.io/v1
+
+kind: Ingress
+
+metadata:
+  name: ci-cd-demo
+  namespace: ci-cd-demo
+
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+
+spec:
+  ingressClassName: traefik
+
+  rules:
+    - host: ci-cd-demo.documents-416.online
+
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+
+            backend:
+              service:
+                name: ci-cd-demo
+                port:
+                  number: 3000
+
+  tls:
+    - hosts:
+        - ci-cd-demo.documents-416.online
+      secretName: ci-cd-demo-tls
